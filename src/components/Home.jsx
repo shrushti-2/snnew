@@ -57,6 +57,8 @@ const Home = ({ dark }) => {
         </div>
       </div>
 
+  <br/>
+  <br/>
       {/* Right Side - Video */}
       <div className="lg:w-177 lg:h-177 relative overflow-hidden">
         {/* key={dark ? "dark" : "light"} forces reload on toggle */}

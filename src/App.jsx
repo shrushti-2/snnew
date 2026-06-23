@@ -8,6 +8,7 @@ import Contact from "./components/Contact";
 import Plans from "./components/Plans";
 import Testimonials from "./components/Testimonials";
 import Services from "./components/Services";
+import TandC from "./components/TandC";
 
 
 const App = () => {
@@ -46,6 +47,8 @@ const App = () => {
       </div>
 
       <Contact dark={dark}/>
+
+      <TandC dark={dark} />
       
       <Footer/>
       

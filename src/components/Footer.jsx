@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <footer className="bg-gray-900 text-white py-10">
       {/* Social Icons */}
-      <div className="flex justify-center space-x-6 mb-6">
+      <div className="flex justify-center space-x-6 mb-4">
         <a
           href="https://www.facebook.com/specificnetISP/"
           target="_blank"
@@ -44,7 +44,14 @@ const Footer = () => {
           <i className="fa-brands fa-whatsapp"></i>
         </a>
       </div>
-
+      <div className="text-center text-sm text-gray-400 mb-4">
+        <a
+  href="#terms"
+  className="text-sm text-gray-400 hover:text-white"
+>
+  Terms & Conditions
+</a>
+      </div>
       {/* Rights */}
       <div className="text-center text-sm text-gray-400">
         <p>© 2025 SpecificNet, All rights reserved.</p>
