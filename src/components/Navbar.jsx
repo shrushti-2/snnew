@@ -1,386 +1,259 @@
-// // import React, { useState } from "react";
-// // import { SunIcon, MoonIcon } from "@heroicons/react/24/solid";
-// // import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
-// // const Navbar = ({ dark, toggleTheme }) => {
-// //   const [mobileOpen, setMobileOpen] = useState(false);
-// //   const links = [
-// //     { name: "Home", href: "#home" },
-// //     { name: "About Us", href: "#aboutus" },
-// //     { name: "Services", href: "#services" },
-// //     { name: "Plans", href: "#plans" },
-// //     { name: "Testimonials", href: "#testimonials" },
-// //     { name: "Contact Us", href: "#contactus" },
-// //   ];
+import { useState } from "react";
 
-// //   return (
-// //     <nav className={`flex justify-between items-center px-4 sm:px-2 lg:px-4 xl:px-40 py-4 sticky top-0 z-50 font-medium transition-colors duration-300 ${dark ? "bg-black/90 text-white" : "bg-white/90 text-black"}`}>
-// //       {/* Logo */}
-// //       <img src="/specificnet.png" alt="logo" className="w-30 sm:w-30" />
+import {
+  MoonIcon,
+  SunIcon,
+} from "@heroicons/react/24/solid";
 
-// //       {/* Desktop Links + Button */}
-// //       <div className="hidden sm:flex gap-8 items-center">
-// //         {links.map((link) => (
-// //           <a key={link.name} href={link.href} className="hover:underline">
-// //             {link.name}
-// //           </a>
-// //         ))}
+import {
+  Bars3Icon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 
-// //         <a href="https://fast.com/" target="_blank" rel="noopener noreferrer" className=" bg-gray-900 text-white text-l font-bold flex items-center bg-primary px-2 py-1 rounded-full cursor-pointer hover:scale-105 transition-all">
-// //           Speed Test
-// //         </a>
-// //       </div>
+// WhatsApp number with India's country code
+const WHATSAPP_NUMBER = "919222220453";
 
-// //       {/* Right Section */}
-// //       <div className="flex items-center gap-4">
-// //         {/* Theme Toggle */}
-// //         <div
-// //           onClick={toggleTheme}
-// //           className={`w-14 h-7 flex items-center rounded-full cursor-pointer p-1 transition-colors duration-300 ${
-// //             dark ? "bg-gray-700" : "bg-gray-200"
-// //           }`}
-// //         >
-// //           <div
-// //             className={`bg-white w-5 h-5 rounded-full shadow-md flex items-center justify-center transition-transform duration-300 ${
-// //               dark ? "translate-x-7" : "translate-x-0"
-// //             }`}
-// //           >
-// //             {dark ? (
-// //               <SunIcon className="w-4 h-4 text-yellow-400" />
-// //             ) : (
-// //               <MoonIcon className="w-4 h-4 text-gray-800" />
-// //             )}
-// //           </div>
-// //         </div>
+// Website navigation links
+const navigationLinks = [
+  { name: "Plans", href: "#plans" },
+  { name: "Coverage", href: "#coverage" },
+  { name: "Why Specific Net", href: "#services" },
+  { name: "About Us", href: "#aboutus" },
+  { name: "Reviews", href: "#testimonials" },
+  { name: "Support", href: "#customer-care" },
+  { name: "Contact Us", href: "#contactus" },
 
-// //         {/* Hamburger (Mobile) */}
-// //         <button
-// //           className="sm:hidden focus:outline-none"
-// //           onClick={() => setMobileOpen(!mobileOpen)}
-// //         >
-// //           {mobileOpen ? <XMarkIcon className="w-7 h-7" /> : <Bars3Icon className="w-7 h-7" />}
-// //         </button>
-// //       </div>
-
-// //       {/* Mobile Backdrop */}
-// //       {mobileOpen && (
-// //         <div
-// //           className="sm:hidden fixed inset-0 bg-black/30 z-40"
-// //           onClick={() => setMobileOpen(false)}
-// //         />
-// //       )}
-
-// //       {/* Mobile Menu */}
-// //       <div className={`sm:hidden fixed top-0 right-0 h-full w-64 transition-transform duration-300 flex flex-col z-50 shadow-lg ${mobileOpen ? "translate-x-0" : "translate-x-full" } ${dark ? "bg-black text-white" : "bg-white text-black"}`} >
-// //         {links.map((link) => (
-// //           <a key={link.name} href={link.href} className="hover:underline py-4 px-4 w-full text-left" onClick={() => setMobileOpen(false)} >
-// //             {link.name}
-// //           </a>
-// //         ))}
-
-// //         <a href="https://fast.com/" target="_blank" rel="noopener noreferrer" className="hover:underline py-4 px-4 w-full text-left" onClick={() => setMobileOpen(false)}>
-// //           Speed Test
-// //         </a>
-
-// //       </div>
-
-
-// //     </nav>
-// //   );
-// // };
-
-// // export default Navbar;
-
-// import React, { useState, useEffect } from "react";
-// import { SunIcon, MoonIcon } from "@heroicons/react/24/solid";
-// import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-
-// const Navbar = ({ dark, toggleTheme }) => {
-//   const [mobileOpen, setMobileOpen] = useState(false);
-//   const [isMobile, setIsMobile] = useState(window.innerWidth <= 970);
-
-//   const links = [
-//     { name: "Home", href: "#home" },
-//     { name: "About Us", href: "#aboutus" },
-//     { name: "Services", href: "#services" },
-//     { name: "Plans", href: "#plans" },
-//     { name: "Testimonials", href: "#testimonials" },
-//     { name: "Contact Us", href: "#contactus" },
-//   ];
-
-//   const handleGbpsPlan = () => {
-//     const whatsappNumber = "9222220453";
-//     const message =
-//       "Hello, I am interested in the 1Gbps + OTT @ ₹1499* plan for 1 month. Please share the details and installation process.";
-//     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-//       message
-//     )}`;
-//     window.open(url, "_blank");
-//   };
-
-//   useEffect(() => {
-//     const handleResize = () => {
-//       setIsMobile(window.innerWidth <= 970);
-//       if (window.innerWidth > 970) setMobileOpen(false);
-//     };
-//     window.addEventListener("resize", handleResize);
-//     return () => window.removeEventListener("resize", handleResize);
-//   }, []);
-
-//   return (
-//     <nav
-//       className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
-//         dark ? "bg-black/90 text-white" : "bg-white/90 text-black"
-//       }`}
-//     >
-//       <div className="max-w-[1280px] mx-auto flex justify-between items-center px-6 py-4">
-//         {/* Logo */}
-//         <img src="/specificnet.png" alt="logo" className="w-30 sm:w-30" />
-
-//         <div className="flex gap-6 items-center">
-//           {/* Desktop Links (hidden on mobile) */}
-//           {!isMobile &&
-//             links.map((link) => (
-//               <a key={link.name} href={link.href} className="hover:underline">
-//                 {link.name}
-//               </a>
-//             ))}
-
-//           {/* SpeedTest Button (always visible) */}
-//           <a
-//             href="https://fast.com/"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             className="bg-gray-900 text-white text-sm flex items-center px-1 py-1 rounded-full cursor-pointer hover:scale-105 transition-transform"
-//           >
-//             SpeedTest
-//           </a>
-//         </div>
-
-
-//         {/* Right Section (Theme Toggle + Mobile Hamburger / 1Gbps only on desktop) */}
-//         <div className="flex items-center gap-4">
-//           {/* 1Gbps Button (only on desktop) */}
-//           {!isMobile && (
-//             <button
-//               onClick={handleGbpsPlan}
-//               className="bg-green-600 text-white text-sm font-bold px-3 py-1.5 rounded-full hover:bg-green-500 transition-all whitespace-nowrap"
-//             >
-//               1Gbps + OTT @1499*
-//             </button>
-//           )}
-
-//           {/* Theme Toggle */}
-//           <div
-//             onClick={toggleTheme}
-//             className={`w-14 h-7 flex items-center rounded-full cursor-pointer p-1 transition-colors duration-300 ${
-//               dark ? "bg-gray-700" : "bg-gray-200"
-//             }`}
-//           >
-//             <div
-//               className={`bg-white w-5 h-5 rounded-full shadow-md flex items-center justify-center transition-transform duration-300 ${
-//                 dark ? "translate-x-7" : "translate-x-0"
-//               }`}
-//             >
-//               {dark ? (
-//                 <SunIcon className="w-4 h-4 text-yellow-400" />
-//               ) : (
-//                 <MoonIcon className="w-4 h-4 text-gray-800" />
-//               )}
-//             </div>
-//           </div>
-
-//           {/* Hamburger (Mobile only) */}
-//           {isMobile && (
-//             <button
-//               className="focus:outline-none ml-2"
-//               onClick={() => setMobileOpen(!mobileOpen)}
-//             >
-//               {mobileOpen ? (
-//                 <XMarkIcon className="w-7 h-7" />
-//               ) : (
-//                 <Bars3Icon className="w-7 h-7" />
-//               )}
-//             </button>
-//           )}
-//         </div>
-//       </div>
-
-//       {/* Mobile Menu */}
-//       {isMobile && (
-//         <div
-//           className={`fixed top-0 right-0 h-full w-64 transition-transform duration-300 flex flex-col z-50 shadow-lg ${
-//             mobileOpen ? "translate-x-0" : "translate-x-full"
-//           } ${dark ? "bg-black text-white" : "bg-white text-black"}`}
-//         >
-//           {links.map((link) => (
-//             <a
-//               key={link.name}
-//               href={link.href}
-//               className="hover:underline py-4 px-4 w-full text-left"
-//               onClick={() => setMobileOpen(false)}
-//             >
-//               {link.name}
-//             </a>
-//           ))}
-
-//           {/* 1Gbps Button inside mobile menu */}
-//           <button
-//             onClick={handleGbpsPlan}
-//             className="bg-green-600 text-white font-bold py-4 px-4 w-full text-left rounded-md mt-2 hover:bg-green-500 transition-all"
-//           >
-//             1Gbps + OTT @1499*
-//           </button>
-//         </div>
-//       )}
-//     </nav>
-//   );
-// };
-
-// export default Navbar;
-
-import React, { useState, useEffect } from "react";
-import { SunIcon, MoonIcon } from "@heroicons/react/24/solid";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+];
 
 const Navbar = ({ dark, toggleTheme }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false); // safe initial value
 
-  const links = [
-    { name: "Home", href: "#home" },
-    { name: "About Us", href: "#aboutus" },
-    { name: "Services", href: "#services" },
-    { name: "Plans", href: "#plans" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "Contact Us", href: "#contactus" },
-  ];
+  // Open WhatsApp with a prepared message
+  const openWhatsApp = (message) => {
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  const handleGbpsPlan = () => {
-    const whatsappNumber = "9222220453";
-    const message =
-      "Hello, I am interested in the 1Gbps + OTT @ ₹1499* plan for 1 month. Please share the details and installation process.";
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(url, "_blank");
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 970);
-      if (window.innerWidth > 970) setMobileOpen(false);
-    };
+  // Special 1 Gbps offer
+  const handleGbpsOffer = () => {
+    const message =
+      "Hello, I am interested in the 1Gbps + OTT @ ₹1499* plan for 1 month. Please share the details and installation process.";
 
-    handleResize(); // set initial value on mount
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    openWhatsApp(message);
+    setMobileOpen(false);
+  };
+
+  // Availability button
+  const handleCheckAvailability = () => {
+    const coverageSection = document.getElementById("coverage");
+
+    // Once the coverage section exists, scroll to it
+    if (coverageSection) {
+      coverageSection.scrollIntoView({
+        behavior: "smooth",
+      });
+    } else {
+      // Temporary fallback until Step 6
+      openWhatsApp(
+        "Hello Specific Net, I would like to check broadband availability at my address. Please let me know the details."
+      );
+    }
+
+    setMobileOpen(false);
+  };
+
+  // Handle navigation clicks
+  const handleNavigation = (event, href) => {
+    setMobileOpen(false);
+
+    if (href === "#coverage") {
+      event.preventDefault();
+      handleCheckAvailability();
+    }
+  };
+
+  const navbarTheme = dark
+    ? "bg-slate-950/95 text-white border-slate-800"
+    : "bg-white/95 text-slate-900 border-slate-200";
+
+  const menuTheme = dark
+    ? "hover:text-blue-300"
+    : "hover:text-blue-700";
 
   return (
     <nav
-      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
-        dark ? "bg-black/90 text-white" : "bg-white/90 text-black"
-      }`}
+      aria-label="Main navigation"
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-lg ${navbarTheme}`}
     >
-      <div className="max-w-[1280px] mx-auto flex justify-between items-center px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+
         {/* Logo */}
-        <img src="/specificnet.png" alt="logo" className="w-30 sm:w-30" />
-
-        {/* Desktop Links (left) */}
-        {!isMobile && (
-          <div className="flex gap-6 items-center">
-            {links.map((link) => (
-              <a key={link.name} href={link.href} className="hover:underline">
-                {link.name}
-              </a>
-            ))}
-          </div>
-        )}
-
-        {/* Right Section */}
-        <div className="flex items-center gap-4">
-          {/* SpeedTest Button (always visible) */}
-          <a
-            href="https://fast.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-gray-900 text-white text-sm flex items-center px-3 py-1 rounded-full cursor-pointer hover:scale-105 transition-transform whitespace-nowrap"
-          >
-            SpeedTest
-          </a>
-
-          {/* 1Gbps Button (only on desktop) */}
-          {!isMobile && (
-            <button
-              onClick={handleGbpsPlan}
-              className="bg-green-600 text-white text-sm font-bold px-3 py-1.5 rounded-full hover:bg-green-500 transition-all whitespace-nowrap"
-            >
-              1Gbps + OTT @1499*
-            </button>
-          )}
-
-          {/* Theme Toggle */}
-          <div
-            onClick={toggleTheme}
-            className={`w-14 h-7 flex items-center rounded-full cursor-pointer p-1 transition-colors duration-300 ${
-              dark ? "bg-gray-700" : "bg-gray-200"
-            }`}
-          >
-            <div
-              className={`bg-white w-5 h-5 rounded-full shadow-md flex items-center justify-center transition-transform duration-300 ${
-                dark ? "translate-x-7" : "translate-x-0"
-              }`}
-            >
-              {dark ? (
-                <SunIcon className="w-4 h-4 text-yellow-400" />
-              ) : (
-                <MoonIcon className="w-4 h-4 text-gray-800" />
-              )}
-            </div>
-          </div>
-
-          {/* Hamburger (Mobile only) */}
-          {isMobile && (
-            <button
-              className="focus:outline-none ml-2"
-              onClick={() => setMobileOpen(!mobileOpen)}
-            >
-              {mobileOpen ? (
-                <XMarkIcon className="w-7 h-7" />
-              ) : (
-                <Bars3Icon className="w-7 h-7" />
-              )}
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {isMobile && (
-        <div
-          className={`fixed top-0 right-0 h-full w-64 transition-transform duration-300 flex flex-col z-50 shadow-lg ${
-            mobileOpen ? "translate-x-0" : "translate-x-full"
-          } ${dark ? "bg-black text-white" : "bg-white text-black"}`}
+        <a
+          href="#home"
+          aria-label="Specific Net homepage"
+          onClick={() => setMobileOpen(false)}
+          className="shrink-0"
         >
-          {links.map((link) => (
+          <img
+            src="/specificnet.png"
+            alt="Specific Net"
+            className="h-auto w-28 sm:w-32"
+          />
+        </a>
+
+        {/* Desktop Navigation */}
+        <div className="hidden items-center gap-5 xl:flex">
+          {navigationLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="hover:underline py-4 px-4 w-full text-left"
-              onClick={() => setMobileOpen(false)}
+              onClick={(event) =>
+                handleNavigation(event, link.href)
+              }
+              className={`whitespace-nowrap text-sm font-semibold transition-colors ${menuTheme}`}
             >
               {link.name}
             </a>
           ))}
+        </div>
 
-          {/* 1Gbps Button inside mobile menu */}
-          <button
-            onClick={handleGbpsPlan}
-            className="bg-green-600 text-white font-bold py-4 px-4 w-full text-left rounded-md mt-2 hover:bg-green-500 transition-all"
+        {/* Right-side Actions */}
+        <div className="flex shrink-0 items-center gap-2">
+
+          {/* Speed Test */}
+          <a
+            href="https://fast.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hidden whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold xl:inline-flex ${menuTheme}`}
           >
-            1Gbps + OTT @1499*
+            Speed Test
+          </a>
+
+          {/* Existing 1 Gbps offer */}
+          <button
+            type="button"
+            onClick={handleGbpsOffer}
+            className="hidden whitespace-nowrap rounded-lg bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-100 xl:inline-flex"
+          >
+            1Gbps + OTT ₹1499*
           </button>
+
+          {/* Light / Dark Mode */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={dark}
+            aria-label="Dark mode"
+            onClick={toggleTheme}
+            className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+              dark
+                ? "bg-slate-800 hover:bg-slate-700"
+                : "bg-slate-100 hover:bg-slate-200"
+            }`}
+          >
+            {dark ? (
+              <SunIcon className="h-5 w-5 text-yellow-400" />
+            ) : (
+              <MoonIcon className="h-5 w-5 text-slate-700" />
+            )}
+          </button>
+
+          {/* Main CTA */}
+          <button
+            type="button"
+            onClick={handleCheckAvailability}
+            className="hidden whitespace-nowrap rounded-lg bg-[#0865B8] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#064675] sm:inline-flex"
+          >
+            Check Availability
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            aria-label={
+              mobileOpen ? "Close menu" : "Open menu"
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className={`rounded-lg p-2 xl:hidden ${
+              dark
+                ? "hover:bg-slate-800"
+                : "hover:bg-slate-100"
+            }`}
+          >
+            {mobileOpen ? (
+              <XMarkIcon className="h-6 w-6" />
+            ) : (
+              <Bars3Icon className="h-6 w-6" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet Menu */}
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className={`absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t px-4 py-4 shadow-lg xl:hidden ${
+            dark
+              ? "border-slate-800 bg-slate-950"
+              : "border-slate-200 bg-white"
+          }`}
+        >
+          <div className="flex flex-col gap-1">
+
+            {/* Navigation Links */}
+            {navigationLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(event) =>
+                  handleNavigation(event, link.href)
+                }
+                className={`rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${
+                  dark
+                    ? "hover:bg-slate-800"
+                    : "hover:bg-slate-100"
+                }`}
+              >
+                {link.name}
+              </a>
+            ))}
+
+            {/* Speed Test */}
+            <a
+              href="https://fast.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-3 text-sm font-semibold"
+            >
+              Speed Test
+            </a>
+
+            {/* 1 Gbps Offer */}
+            <button
+              type="button"
+              onClick={handleGbpsOffer}
+              className="rounded-lg bg-emerald-50 px-3 py-3 text-left text-sm font-bold text-emerald-700"
+            >
+              1Gbps + OTT ₹1499*
+            </button>
+
+            {/* Availability CTA */}
+            <button
+              type="button"
+              onClick={handleCheckAvailability}
+              className="mt-3 rounded-lg bg-[#0865B8] px-4 py-3 text-sm font-bold text-white"
+            >
+              Check Availability
+            </button>
+          </div>
         </div>
       )}
     </nav>

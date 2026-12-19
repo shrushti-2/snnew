@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const Options = ({ planName, packages, onClose, dark }) => {
   const [selectedPackage, setSelectedPackage] = useState(null);
@@ -6,67 +6,107 @@ const Options = ({ planName, packages, onClose, dark }) => {
   const whatsappNumber = "9222220453";
 
   const handleBuyNow = () => {
-    if (selectedPackage !== null) {
-      const pkg = packages[selectedPackage];
-      const message = `Hi, I want to enquire about the ${planName} - ${pkg.name} package.
-Plan price: ₹${pkg.planPrice}
-Installation charges: ₹${pkg.installation}`;
+    if (!selectedPackage) return;
 
-      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank");
-    }
+    const message = `Hi, I want to enquire about the ${planName} - ${selectedPackage.name} package.
+Plan price: ₹${selectedPackage.planPrice}
+Installation charges: ₹${selectedPackage.installation}`;
+
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappUrl, "_blank");
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-auto p-4" style={{ backgroundColor: dark ? "rgba(0,0,0,0.8)" : "rgba(0,0,0,0.5)" }}>
-      {/* Modal container */}
-      <div className={`rounded-2xl shadow-xl relative max-w-3xl mx-auto my-8 p-6 md:p-8 max-h-[90vh] flex flex-col
-        ${dark ? "bg-gray-900 text-white" : "bg-white text-black"}`}>
-        
-        {/* Close button */}
+    <div
+      className="fixed inset-0 z-50 overflow-auto p-4"
+      style={{
+        backgroundColor: dark
+          ? "rgba(0, 0, 0, 0.8)"
+          : "rgba(0, 0, 0, 0.5)",
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="package-heading"
+        className={`relative mx-auto my-8 flex max-h-[90vh] max-w-3xl flex-col rounded-2xl p-6 shadow-xl md:p-8 ${
+          dark
+            ? "bg-gray-900 text-white"
+            : "bg-white text-black"
+        }`}
+      >
+        {/* Close */}
         <button
-          className={`absolute top-4 right-4 text-2xl font-bold hover:text-gray-400 ${
+          type="button"
+          onClick={onClose}
+          aria-label="Close package options"
+          className={`absolute right-4 top-4 text-2xl font-bold hover:text-gray-400 ${
             dark ? "text-white" : "text-black"
           }`}
-          onClick={onClose}
         >
           &times;
         </button>
 
-        {/* Modal heading */}
-        <h2 className="text-2xl font-bold mb-6 text-center">{planName} Package Duration</h2>
+        {/* Heading */}
+        <h2
+          id="package-heading"
+          className="mb-6 text-center text-2xl font-bold"
+        >
+          {planName} Package Duration
+        </h2>
 
-        {/* Packages list */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-grow overflow-auto">
-          {packages.map((pkg, index) => (
-            <div
-              key={index}
-              onClick={() => setSelectedPackage(index)}
-              className={`border rounded-xl p-4 cursor-pointer transition-all flex flex-col justify-between ${
-                selectedPackage === index
-                  ? dark
-                    ? "border-white bg-gray-700"
-                    : "border-black bg-gray-200"
-                  : dark
-                  ? "border-white hover:bg-gray-800"
-                  : "border-black hover:bg-gray-50"
-              }`}
-            >
-              <div>
-                <h3 className="font-bold text-xl mb-2">{pkg.name}</h3>
-                <p>Plan price: ₹ {pkg.planPrice}</p>
-                <p>Installation charges: ₹ {pkg.installation}</p>
-              </div>
-            </div>
-          ))}
+        {/* Package options */}
+        <div className="grid flex-grow grid-cols-1 gap-4 overflow-auto md:grid-cols-2">
+          {packages.map((pkg) => {
+            const isSelected =
+              selectedPackage?.name === pkg.name;
+
+            return (
+              <button
+                type="button"
+                key={pkg.name}
+                onClick={() => setSelectedPackage(pkg)}
+                className={`flex cursor-pointer flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                  isSelected
+                    ? dark
+                      ? "border-white bg-gray-700"
+                      : "border-black bg-gray-200"
+                    : dark
+                    ? "border-white hover:bg-gray-800"
+                    : "border-black hover:bg-gray-50"
+                }`}
+              >
+                <div>
+                  <h3 className="mb-2 text-xl font-bold">
+                    {pkg.name}
+                  </h3>
+
+                  <p>
+                    Plan price: ₹ {pkg.planPrice}
+                  </p>
+
+                  <p>
+                    Installation charges:{" "}
+                    {typeof pkg.installation === "number"
+                      ? `₹${pkg.installation}`
+                      : pkg.installation}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Buy Now button at the bottom */}
-        {selectedPackage !== null && (
-          <div className="mt-4 md:mt-6 flex justify-center">
+        {/* WhatsApp button */}
+        {selectedPackage && (
+          <div className="mt-6 flex justify-center">
             <button
+              type="button"
               onClick={handleBuyNow}
-              className="px-6 py-3 rounded-lg bg-green-600 text-white font-bold hover:bg-green-500 transition-all w-full md:w-auto"
+              className="w-full rounded-lg bg-green-600 px-6 py-3 font-bold text-white transition-all hover:bg-green-500 md:w-auto"
             >
               Buy Now
             </button>
@@ -78,4 +118,3 @@ Installation charges: ₹${pkg.installation}`;
 };
 
 export default Options;
-

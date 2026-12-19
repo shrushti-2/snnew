@@ -1,73 +1,158 @@
-import React from 'react'
+
+const terms = [
+  {
+    title: "1. Charges & Plan Information",
+    description:
+      "Customers should review the selected broadband plan, speed, validity, installation charges, equipment charges (if applicable), and taxes before activation. Final charges must match the applicable offer and billing information communicated by Specific Net.",
+  },
+  {
+    title: "2. Payments & Renewals",
+    description:
+      "Subscription payments and renewals are subject to the selected plan and applicable service terms. Billing, expiry, service suspension and reconnection are handled according to the customer agreement and applicable regulations. For billing-related queries, contact Customer Care.",
+  },
+  {
+    title: "3. Failed Payments & Refunds",
+    description:
+      "If your account has been debited but payment confirmation is pending, avoid immediately making another payment. Contact Customer Care with your transaction reference. Duplicate or failed payments will be reviewed, with eligible refunds or adjustments handled according to the applicable policy and law.",
+  },
+];
 
 const TandC = ({ dark }) => {
   return (
-    <section id="terms" className={`py-16 px-4 md:px-8 transition-colors duration-300 ${dark ? "bg-black" : "bg-gray-100"}`}>
-      <div className={`max-w-6xl mx-auto rounded-xl shadow-md p-8 transition-colors duration-300 ${dark ? "bg-blue-900 text-white border border-gray-700" : "bg-white text-gray-700"}`}>
-        <h2 className={`text-3xl font-bold text-center mb-5 ${dark ? "text-white" : "text-black"}`}>
-          Terms & Conditions
-        </h2>
+    <section
+      id="terms"
+      className={`scroll-mt-24 px-6 py-14 transition-colors duration-300 lg:px-10 ${
+        dark
+          ? "bg-black text-white"
+          : "bg-slate-50 text-slate-900"
+      }`}
+    >
+      <div className="mx-auto max-w-5xl">
 
-        <div className={`space-y-8 ${dark ? "text-gray-200" : "text-gray-700"}`}>
-          <div>
-            <h3 className="text-xl font-semibold mb-3">1. Charges</h3>
-            <p>
-              The Customer shall pay the installation and subscription charges
-              applicable to the selected service plan offered by SPECIFIC NET PVT.
-              LTD. at the time of service activation.
-            </p>
-          </div>
+        {/* Section Heading */}
+        <div className="mb-8 text-center">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Terms & Conditions
+          </h2>
 
-          <div>
-            <h3 className="text-xl font-semibold mb-3">2. Payment Terms</h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>All fees are payable in advance and are non-refundable once paid.</li>
-              <li>Invoices are due upon issuance.</li>
-              <li>
-                The Customer agrees to pay all subscription charges, including
-                applicable taxes, on or before the due date specified in the invoice.
-              </li>
-              <li>
-                The first invoice will be generated on the service activation date.
-                Thereafter, invoices will be generated on a monthly or yearly basis,
-                depending on the subscribed plan.
-              </li>
-              <li>
-                SPECIFIC NET PVT. LTD. reserves the right to suspend or terminate
-                services without prior notice if payment is not received by the due date.
-              </li>
-            </ul>
-          </div>
+          <p
+            className={`mt-3 text-sm sm:text-base ${
+              dark ? "text-slate-300" : "text-slate-600"
+            }`}
+          >
+            Important information about broadband plans,
+            payments and customer support.
+          </p>
+        </div>
 
-          <div>
-            <h3 className="text-xl font-semibold mb-3">3. Online Refund Policy</h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                If the User's bank account appears to have been debited, the User
-                should avoid making a duplicate payment and contact support to verify
-                the transaction.
-              </li>
-              <li>
-                If the bank account has not been debited, the User may initiate a
-                fresh payment transaction.
-              </li>
-              <li>
-                Annual plan subscribers will receive a refund for any duplicate payment.
-              </li>
-              <li>
-                Monthly plan subscribers will have the duplicate amount adjusted
-                against their next renewal payment.
-              </li>
-              <li>
-                Refund processing timelines may vary depending on the payment provider
-                and banking institution.
-              </li>
-            </ul>
-          </div>
+        {/* Expandable Terms */}
+        <div className="space-y-3">
+          {terms.map((term) => (
+            <details
+              key={term.title}
+              className={`group rounded-xl border p-5 ${
+                dark
+                  ? "border-slate-700 bg-slate-900"
+                  : "border-slate-200 bg-white"
+              }`}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold sm:text-base">
+                {term.title}
+
+                <span
+                  aria-hidden="true"
+                  className="text-xl text-[#0865B8] transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+
+              <p
+                className={`mt-4 text-sm leading-7 ${
+                  dark
+                    ? "text-slate-300"
+                    : "text-slate-600"
+                }`}
+              >
+                {term.description}
+              </p>
+            </details>
+          ))}
+        </div>
+
+        {/* Privacy & Enquiries */}
+        <div
+          id="privacy"
+          className={`mt-6 scroll-mt-24 rounded-xl border p-6 ${
+            dark
+              ? "border-slate-700 bg-slate-900"
+              : "border-slate-200 bg-white"
+          }`}
+        >
+          <h3 className="text-lg font-bold">
+            Privacy & Enquiries
+          </h3>
+
+          <p
+            className={`mt-3 text-sm leading-7 ${
+              dark
+                ? "text-slate-300"
+                : "text-slate-600"
+            }`}
+          >
+            Our coverage enquiry form prepares a WhatsApp
+            message using the location details you enter.
+            The message is sent only when you choose to
+            send it through WhatsApp.
+          </p>
+
+          <p
+            className={`mt-3 text-sm leading-7 ${
+              dark
+                ? "text-slate-300"
+                : "text-slate-600"
+            }`}
+          >
+            WhatsApp and email communications use their
+            respective third-party services. Please avoid
+            sharing passwords, OTPs or unnecessary
+            sensitive information.
+          </p>
+
+          <p
+            className={`mt-3 text-sm leading-7 ${
+              dark
+                ? "text-slate-300"
+                : "text-slate-600"
+            }`}
+          >
+            For questions about personal information
+            shared with Specific Net, contact our
+            Customer Care team.
+          </p>
+        </div>
+
+        {/* Customer Support */}
+        <div className="mt-7 text-center">
+          <p
+            className={`text-sm ${
+              dark ? "text-slate-300" : "text-slate-600"
+            }`}
+          >
+            Need help understanding a charge or resolving
+            a payment issue?
+          </p>
+
+          <a
+            href="/?page=customer-care"
+            className="mt-4 inline-flex rounded-xl bg-[#0865B8] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#064675]"
+          >
+            Contact Customer Care
+          </a>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default TandC
+export default TandC;

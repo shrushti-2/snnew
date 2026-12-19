@@ -1,235 +1,196 @@
-// import React from "react";
 
-// // Plan data
-// const plans = [
-//   {
-//     speed: "20 Mbps",
-//     description:
-//       "Perfect for basic web browsing, checking emails, and light social media usage. Ideal for 1-2 devices with minimal streaming.",
-//     price: 450,
-//     image: "img20.png",
-//   },
-//   {
-//     speed: "30 Mbps",
-//     description:
-//       "Great for web browsing, video calls, and streaming music or standard-definition videos. Supports 2-3 devices simultaneously.",
-//     price: 500,
-//     image: "img30.png",
-//   },
-//   {
-//     speed: "50 Mbps",
-//     description:
-//       "This speed is perfect for basic web browsing, checking emails, and video calling. You can also stream music and standard definition videos with ease.",
-//     price: 550,
-//     image: "img50.png",
-//   },
-//   {
-//     speed: "100 Mbps",
-//     description:
-//       "Ideal for HD video streaming, online gaming, and multiple devices connected simultaneously. Smooth and fast experience for small families or shared apartments.",
-//     price: 600,
-//     image: "img100.png",
-//   },
-//   {
-//     speed: "200 Mbps",
-//     description:
-//       "Ultra-fast internet for heavy streaming, gaming, large file downloads, and multiple devices. Perfect for offices or homes with many users and smart devices.",
-//     price: 650,
-//     image: "img200.png",
-//   },
-// ];
-
-// // Plan Card Component
-// const PlanCard = ({ speed, description, price, image, dark }) => (
-//   <div
-//     className={`rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 flex flex-col justify-between w-72 sm:w-80 h-[420px] mx-auto ${
-//       dark ? "bg-gray-800 text-white" : "bg-blue-50 text-black"
-//     }`}
-//   >
-//     {/* Image and speed */}
-//     {image && (
-//       <img
-//         src={image}
-//         alt={`${speed} plan`}
-//         className="w-24 h-24 object-cover rounded-full mb-4 mx-auto"
-//       />
-//     )}
-//     <h2
-//       className={`text-2xl font-bold mb-4 text-center ${
-//         dark ? "text-blue-400" : "text-blue-600"
-//       }`}
-//     >
-//       {speed}
-//     </h2>
-
-//     {/* Description */}
-//     <p className="mb-6 flex-grow text-center">{description}</p>
-
-//     {/* Bottom row: Price left, Button right */}
-//     <div className="flex justify-between items-center mt-auto">
-//       <div className="text-left">
-//         <p className={`font-bold text-sm ${dark ? "text-white" : "text-black"}`}>
-//           Monthly Plan
-//         </p>
-//         <p className={`text-xl font-bold ${dark ? "text-white" : "text-black"}`}>
-//           ₹ {price}
-//         </p>
-//       </div>
-//       <button
-//         className="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-500 transition-all duration-300 transform hover:scale-105"
-//       >
-//         View More
-//       </button>
-//     </div>
-//   </div>
-// );
-
-// // Plans Section
-// const Plans = ({ dark }) => (
-//   <div
-//     id="plans"
-//     className={`py-20 px-6 pt-30 lg:px-16 transition-colors duration-300 ${
-//       dark ? "bg-black text-white" : "bg-white text-black"
-//     }`}
-//   >
-//     <h1 className="text-4xl font-bold text-center mb-12">Our Plans</h1>
-
-//     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-7xl mx-auto">
-//       {/* First 3 cards */}
-//       {plans.slice(0, 3).map((plan, index) => (
-//         <PlanCard
-//           key={index}
-//           speed={plan.speed}
-//           description={plan.description}
-//           price={plan.price}
-//           image={plan.image}
-//           dark={dark}
-//         />
-//       ))}
-
-//       {/* Last 2 cards centered in second row */}
-//       <div className="md:col-span-3 flex flex-col sm:flex-row justify-center gap-8">
-//         {plans.slice(3).map((plan, index) => (
-//           <PlanCard
-//             key={index + 3}
-//             speed={plan.speed}
-//             description={plan.description}
-//             price={plan.price}
-//             image={plan.image}
-//             dark={dark}
-//           />
-//         ))}
-//       </div>
-//     </div>
-//   </div>
-// );
-
-// export default Plans;
-
-
-
-
-
-
-import React, { useState } from "react";
+import { useState } from "react";
 import Options from "./Options";
 
+// Existing plan details and package prices
 const plans = [
   {
+    id: "family",
     name: "Family Plan",
-    icon: "👨‍👩‍👧‍👦",
     speed: "50 Mbps",
-    description: "Reliable speed for browsing, video calls, and streaming in small families.",
+    description:
+      "For everyday browsing, video calls and streaming.",
     price: 450,
     image: "/family.png",
     packages: [
       { name: "1 Month", planPrice: 450, installation: 1500 },
       { name: "3 Months", planPrice: 1100, installation: 1500 },
-      { name: "6 Months", planPrice: 1800, installation: 1500 },
-      { name: "12 Months", planPrice: 3000, installation: 1500 },
+      { name: "6 Months", planPrice: 1800, installation: 900 },
+      { name: "12 Months", planPrice: 3000, installation: "No installation charges" },
     ],
   },
   {
+    id: "prime",
     name: "Prime Plan",
-    icon: "🎮",
     speed: "100 Mbps",
-    description: "Great for HD streaming, gaming, and multiple devices at once.",
+    description:
+      "For working from home, streaming and multiple devices.",
     price: 500,
     image: "/prime.png",
     packages: [
       { name: "1 Month", planPrice: 500, installation: 1500 },
       { name: "3 Months", planPrice: 1200, installation: 1500 },
-      { name: "6 Months", planPrice: 2000, installation: 1500 },
-      { name: "12 Months", planPrice: 3500, installation: 1500 },
+      { name: "6 Months", planPrice: 2000, installation: 900 },
+      { name: "12 Months", planPrice: 3500, installation: "No installation charges" },
     ],
   },
   {
+    id: "power",
     name: "Power Plan",
-    icon: "🚀",
     speed: "200 Mbps",
-    description: "Ultra-fast speeds for 4K streaming, gaming, downloads, and smart devices.",
+    description:
+      "For heavier usage, 4K streaming and large households.",
     price: 550,
     image: "/power.png",
     packages: [
       { name: "1 Month", planPrice: 550, installation: 1500 },
       { name: "3 Months", planPrice: 1350, installation: 1500 },
-      { name: "6 Months", planPrice: 2300, installation: 1500 },
-      { name: "12 Months", planPrice: 4000, installation: 1500 },
+      { name: "6 Months", planPrice: 2300, installation: 900 },
+      { name: "12 Months", planPrice: 4000, installation: "No installation charges" },
     ],
   },
 ];
 
-// Plan Card Component
-const PlanCard = ({ plan, onViewMore }) => (
-  <div className="rounded-2xl shadow-lg hover:shadow-2xl transition-all gap-0 duration-300 p-5 flex flex-col justify-between w-full max-w-xs sm:max-w-sm  sm:w-90 min-h-[360px] bg-white">
-    {plan.image && (
-      <img src={plan.image} alt={`${plan.speed} plan`} className="w-full h-auto object-cover square-full mb-5 mx-auto" />
-    )}
-    <h2 className="text-xl text-black sm:text-xl lg:text-2xl font-bold mb-3 text-center flex items-center justify-center gap-2">
-      <span>{plan.icon}</span> {plan.name} ({plan.speed})
-    </h2>
-    <p className="mb-2 text-black text-center text-sm sm:text-base">{plan.description}</p>
-    <div className="flex justify-between items-center pt-1">
-      <div className="text-left text-black">
-        <p className="font-bold text-black text-l">Monthly Plan</p>
-        <p className="text-lg font-bold text-black">₹ {plan.price}</p>
-      </div>
-      <button
-        onClick={() => onViewMore(plan)}
-        className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-all duration-300 transform hover:scale-105"
-      >
-        View More
-      </button>
-    </div>
-  </div>
-);
+// A single reusable card for each plan
+const PlanCard = ({ plan, dark, onViewMore }) => {
+  return (
+    <article
+      className={`flex h-full w-full flex-col items-center overflow-hidden rounded-2xl border p-4 text-center transition-shadow hover:shadow-xl sm:p-5 ${
+        dark
+          ? "border-slate-700 bg-slate-900 text-white"
+          : "border-slate-200 bg-white text-slate-900"
+      }`}
+    >
+      {/* Original plan image */}
+      <img
+        src={plan.image}
+        alt={`${plan.name} broadband plan`}
+        className="mb-3 h-36 w-full object-contain sm:mb-5 sm:h-44 lg:h-48"
+        loading="lazy"
+      />
 
-// Plans Section
+      {/* Plan name and speed */}
+      <p className="text-sm font-semibold text-blue-500">
+        {plan.name}
+      </p>
+
+      <h3 className="mt-1 text-2xl font-extrabold">
+        {plan.speed}
+      </h3>
+
+      <p
+        className={`mt-3 text-sm leading-relaxed ${
+          dark ? "text-slate-300" : "text-slate-600"
+        }`}
+      >
+        {plan.description}
+      </p>
+
+      {/* Price */}
+      <div className="mt-auto w-full pt-4 sm:pt-7">
+        <p
+          className={`text-xs ${
+            dark ? "text-slate-400" : "text-slate-500"
+          }`}
+        >
+          1-month plan
+        </p>
+
+        <div className="mt-1 flex items-end justify-center gap-2">
+          <span className="text-3xl font-extrabold">
+            ₹{plan.price}
+          </span>
+
+          <span
+            className={`pb-1 text-sm ${
+              dark ? "text-slate-400" : "text-slate-500"
+            }`}
+          >
+            / 1 month
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onViewMore(plan)}
+          className="mt-5 w-full cursor-pointer rounded-xl bg-[#0865B8] px-5 py-3 font-bold text-white transition-colors hover:bg-[#064675]"
+        >
+          View Packages
+        </button>
+      </div>
+    </article>
+  );
+};
+
 const Plans = ({ dark }) => {
   const [selectedPlan, setSelectedPlan] = useState(null);
 
+  const handleCloseOptions = () => {
+    setSelectedPlan(null);
+  };
+
   return (
-    <div id="plans" className={`py-28 px-6 lg:px-16 transition-colors duration-300 ${dark ? "bg-black text-white" : "bg-white text-black"}`}>
-      <h1 className="text-4xl font-bold text-center mb-5">Our Plans</h1>
-      <p className="text-center text-xl mb-12">From browsing to gaming — speed for all</p>
-      
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 w-full max-w-6xl mx-auto place-items-center">
+    <section
+      id="plans"
+      className={`scroll-mt-24 px-6 py-16 transition-colors lg:px-10 lg:py-20 ${
+        dark
+          ? "bg-black text-white"
+          : "bg-white text-slate-900"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl">
 
-        {plans.map((plan, index) => (
-          <PlanCard key={index} plan={plan} onViewMore={setSelectedPlan} />
-        ))}
+        {/* Section heading */}
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Choose Your Broadband Plan
+          </h2>
+
+          <p
+            className={`mt-3 text-sm sm:text-base ${
+              dark ? "text-slate-300" : "text-slate-600"
+            }`}
+          >
+            Explore internet plans for your home
+            and everyday digital needs.
+          </p>
+        </div>
+
+        {/* Broadband plan cards */}
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+          {plans.map((plan) => (
+            <PlanCard
+              key={plan.id}
+              plan={plan}
+              dark={dark}
+              onViewMore={setSelectedPlan}
+            />
+          ))}
+        </div>
+
+        {/* Pricing information */}
+        <p
+          className={`mt-8 text-center text-xs leading-relaxed ${
+            dark ? "text-slate-400" : "text-slate-500"
+          }`}
+        >
+          Installation charges are shown in package details.
+          Confirm applicable taxes and final charges before
+          activation. Availability depends on your location.
+        </p>
+
+        {/* Existing package selection modal */}
+        {selectedPlan && (
+          <Options
+            planName={selectedPlan.name}
+            packages={selectedPlan.packages}
+            onClose={handleCloseOptions}
+            dark={dark}
+          />
+        )}
       </div>
-
-      {selectedPlan && (
-        <Options planName={selectedPlan.name} packages={selectedPlan.packages} onClose={() => setSelectedPlan(null)} />
-      )}
-    </div>
+    </section>
   );
 };
 
 export default Plans;
-
-
-
-
-

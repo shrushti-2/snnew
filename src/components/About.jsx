@@ -1,90 +1,118 @@
-import React from "react";
 
 const About = ({ dark }) => {
   return (
-    <div
+    <section
       id="aboutus"
-      className={`flex flex-col py-16 px-6 pt-30 lg:px-24 gap-6 items-center transition-colors duration-300 ${
-        dark ? "bg-black" : "bg-white"
+      className={`scroll-mt-24 px-6 py-16 transition-colors duration-300 lg:px-10 lg:py-20 ${
+        dark
+          ? "bg-black text-white"
+          : "bg-white text-slate-900"
       }`}
     >
-      {/* Heading */}
-      <h1
-        className={`text-3xl md:text-4xl font-bold text-center transition-colors duration-300 ${
-          dark ? "text-white" : "text-black"
-        }`}
-      >
-        About Us
-      </h1>
+      <div className="mx-auto max-w-7xl">
 
-      {/* Image + Text */}
-      <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12 w-full max-w-6xl">
-        {/* Circle Image */}
-        <div className="flex justify-center lg:w-1/2 mb-4 lg:mb-0">
-          <img
-            src="/img2.jpg"
-            alt="About"
-            className="w-auto h-auto md:w-200 md:h-100 object-fill"
-          />
+        {/* Section Heading */}
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            About Specific Net
+          </h2>
+
+          <p
+            className={`mt-3 text-sm sm:text-base ${
+              dark ? "text-slate-300" : "text-slate-600"
+            }`}
+          >
+            Connecting homes and businesses with fiber broadband.
+          </p>
         </div>
 
-        {/* Paragraph Text */}
-        <div className="lg:w-1/2 text-center lg:text-left space-y-3 md:space-y-4">
-          <p
-            className={`text-lg md:text-xl transition-colors duration-300 ${
-              dark ? "text-white" : "text-black"
-            }`}
-          >
-            At Specific Net, we aim to provide internet that is ⚡ Fast, 🌐 Reliable, and 💰 Affordable, keeping homes and businesses connected 24/7.
-            Skyhy Broadband Services Pvt. Ltd. is proud to be a part of this company, working together to deliver seamless connectivity and exceptional service.
-          </p>
+        {/* Image and Company Information */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
 
-          <p
-            className={`text-lg md:text-xl transition-colors duration-300 ${
-              dark ? "text-white" : "text-black"
-            }`}
-          >
-            With our advanced Fiber-to-the-Home (FTTH) technology, customers enjoy:
-          </p>
-          <ul className={`space-y-2 transition-colors text-start text-lg md:text-xl ${
-              dark ? "text-white" : "text-black"
-            }`}>
-            <li className="flex items-start">
-              <span className="w-6">📺</span>
-              <span>Seamless streaming and entertainment.</span>
-            </li>
-            <li className="flex items-start">
-              <span className="w-6">🎮</span>
-              <span>Lag-free gaming.</span>
-            </li>
-            <li className="flex items-start">
-              <span className="w-6">💼</span>
-              <span>Smooth work-from-home experience.</span>
-            </li>
-          </ul>
+          {/* Original Specific Net Team Photo */}
+          <div className="flex justify-center">
+            <img
+              src="/img2.jpg"
+              alt="Specific Net team outside the company office"
+              width="6112"
+              height="4456"
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full max-w-xl rounded-2xl object-contain shadow-md"
+            />
+          </div>
 
-          <p
-            className={`text-lg md:text-xl transition-colors duration-300 ${
-              dark ? "text-white" : "text-black"
-            }`}
-          >
-            Our dedicated support team is available round the clock to ensure uninterrupted connectivity and fast service whenever needed.
-          </p>
+          {/* Company Description */}
+          <div className="text-center lg:text-left">
 
-          <p
-            className={`text-lg md:text-xl font-semibold transition-colors duration-300 ${
-              dark ? "text-white" : "text-black"
-            }`}
-          >
-            Specific Net is Fast, Reliable, Affordable and Always Connected.
-          </p>
+            <h3 className="text-2xl font-extrabold text-[#0865B8] sm:text-3xl">
+              Fast. Reliable. Affordable.
+            </h3>
+
+            <p
+              className={`mt-5 text-sm leading-7 sm:text-base ${
+                dark ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
+              At Specific Net, we focus on providing fast,
+              reliable and affordable internet connectivity
+              for homes and businesses.
+            </p>
+
+            <p
+              className={`mt-4 text-sm leading-7 sm:text-base ${
+                dark ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
+              Through Fiber-to-the-Home (FTTH) technology,
+              we offer broadband plans suited to everyday
+              internet needs.
+            </p>
+
+            {/* Internet Usage */}
+            <div className="mt-6">
+              <h4 className="text-center text-lg font-bold">
+                Internet for your everyday needs
+              </h4>
+
+              <ul className="mx-auto mt-5 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-5 text-center">
+                <li className="flex items-center justify-center gap-2">
+                  <span aria-hidden="true">📺</span>
+                  <span>Streaming and entertainment</span>
+                </li>
+
+                <li className="flex items-center justify-center gap-2">
+                  <span aria-hidden="true">🎮</span>
+                  <span>Online gaming and browsing</span>
+                </li>
+
+                <li className="flex items-center justify-center gap-2">
+                  <span aria-hidden="true">💼</span>
+                  <span>Work from home and video calls</span>
+                </li>
+
+                <li className="flex items-center justify-center gap-2">
+                  <span aria-hidden="true">📚</span>
+                  <span>Online learning and education</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Customer Support */}
+            <p
+              className={`mt-6 text-sm leading-7 sm:text-base ${
+                dark ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
+              Our local customer care team assists with
+              new connections, technical issues and
+              billing-related enquiries.
+            </p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
 export default About;
-
-
-

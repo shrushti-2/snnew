@@ -1,81 +1,127 @@
-import React from "react";
-
 const Home = ({ dark }) => {
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById("plans");
-    if (plansSection) plansSection.scrollIntoView({ behavior: "smooth" });
-  };
+  const whatsappNumber = "919222220453";
 
-  const scrollToContactus = () => {
-    const contactusSection = document.getElementById("contactus");
-    if (contactusSection) contactusSection.scrollIntoView({ behavior: "smooth" });
-  };
+  const message =
+    "Hello Specific Net, I would like to check broadband availability in my area.";
+
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    message
+  )}`;
 
   return (
-    <div
+    <section
       id="home"
-      className={`flex flex-col lg:flex-row min-h-screen transition-colors duration-500 ${
-        dark ? "bg-black" : "bg-white"
+      className={`flex min-h-screen items-center transition-colors duration-300 ${
+        dark ? "bg-black text-white" : "bg-white text-gray-900"
       }`}
     >
-      {/* Left Side */}
-      <div className="lg:w-1/2 flex flex-col justify-center px-6 lg:h-screen z-10">
-        <div className="flex flex-col items-center lg:items-start space-y-4">
-          <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-[#5044E5] to-[#4d8cea] bg-clip-text text-transparent text-center lg:text-left">
-            BE SCALABLE
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-5 px-6 py-8 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-12">
+
+        {/* Hero Text */}
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+
+          <p className="mb-4 text-sm font-bold tracking-wide text-blue-600">
+            FIBER BROADBAND IN DOMBIVLI
+          </p>
+
+          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Fast, Reliable
+            <span className="block text-[#0865B8]">
+              Fiber Internet.
+            </span>
           </h1>
-          <h2
-            className={`text-2xl lg:text-3xl mt-2 text-center lg:text-left ${
-              dark ? "text-white" : "text-black"
+
+          <p
+            className={`mt-6 max-w-lg text-lg leading-relaxed ${
+              dark ? "text-gray-300" : "text-gray-600"
             }`}
           >
-            Reliable, fast internet so you can focus on work or relax at home.
-          </h2>
+            High-speed FTTH broadband for your home and
+            business. Enjoy streaming, gaming and working
+            online with dedicated local support.
+          </p>
 
-          <div className="flex gap-4 mt-4 justify-center lg:justify-start">
-            <button
-              onClick={scrollToContactus}
-              className={`px-4 py-3 rounded transition-colors duration-300 ${
-                dark
-                  ? "bg-blue-600 text-white hover:bg-blue-500"
-                  : "bg-blue-500 text-white hover:bg-blue-600"
-              }`}
+          {/* Starting Price */}
+          <p className="mt-6 text-lg font-semibold">
+            Plans starting from{" "}
+            <span className="text-2xl font-bold text-[#0865B8]">
+              ₹450/month
+            </span>
+          </p>
+
+          <p
+            className={`mt-2 text-xs ${
+              dark ? "text-gray-400" : "text-gray-500"
+            }`}
+          >
+            Installation charges apply. See plan details.
+          </p>
+
+          
+          {/* Call to Action Buttons */}
+          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[50px] w-full items-center justify-center whitespace-nowrap rounded-lg bg-[#0865B8] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#064675] sm:w-auto"
             >
-              Contact Us
-            </button>
-            <button
-              onClick={scrollToPlans}
-              className={`px-6 py-3 rounded transition-colors duration-300 ${
+              Check Availability
+            </a>
+
+            <a
+              href="#plans"
+              className={`inline-flex min-h-[50px] w-full items-center justify-center whitespace-nowrap rounded-lg border px-5 py-3 text-sm font-semibold transition-colors sm:w-auto ${
                 dark
-                  ? "bg-gray-700 text-white hover:bg-gray-600"
-                  : "bg-gray-300 text-black hover:bg-gray-400"
+                  ? "border-gray-600 hover:bg-gray-800"
+                  : "border-gray-300 hover:bg-gray-100"
               }`}
             >
               View Plans
-            </button>
+            </a>
+
+            <a
+              href="/?page=customer-care"
+              className={`inline-flex min-h-[50px] w-full items-center justify-center whitespace-nowrap rounded-lg border px-5 py-3 text-sm font-semibold transition-colors sm:w-auto ${
+                dark
+                  ? "border-gray-600 hover:bg-gray-800"
+                  : "border-gray-300 hover:bg-gray-100"
+              }`}
+            >
+              Customer Care
+            </a>
           </div>
+
+          {/* Service Highlights */}
+          <p
+            className={`mt-8 text-sm font-medium ${
+              dark ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            FTTH Broadband • Local Support • Home & Business
+          </p>
+        </div>
+
+        {/* Original Videos — Unchanged Assets */}
+        <div className="flex w-full items-center justify-center">
+          <video
+            key={dark ? "dark" : "light"}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-auto w-full max-w-[650px] object-contain transition-opacity duration-500"
+          >
+            <source
+              src={dark ? "/photo1.mp4" : "/photo2.mp4"}
+              type="video/mp4"
+            />
+          </video>
         </div>
       </div>
-
-  <br/>
-  <br/>
-      {/* Right Side - Video */}
-      <div className="lg:w-177 lg:h-177 relative overflow-hidden">
-        {/* key={dark ? "dark" : "light"} forces reload on toggle */}
-        <video
-          key={dark ? "dark" : "light"}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-auto h-auto object-cover transition-opacity duration-500"
-        >
-          <source src={dark ? "/photo1.mp4" : "/photo2.mp4"} type="video/mp4" />
-        </video>
-      </div>
-    </div>
+    </section>
   );
 };
 
 export default Home;
-
